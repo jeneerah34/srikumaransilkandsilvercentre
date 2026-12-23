@@ -1,0 +1,25 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "reviews_data"
+    label: "Customer Reviews"
+    files:
+      - label: "All Customer Reviews"
+        name: "reviews"
+        file: "public/data/reviews.json"
+        fields:
+          - label: "Reviews"
+            name: "reviews"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.city}} ({{fields.rating}}★)"
+            fields:
+              - { label: "Customer Name", name: "name", widget: "string" }
+              - { label: "City / Area", name: "city", widget: "string", default: "Coimbatore" }
+              - { label: "Rating (1 to 5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 5 }
+              - { label: "Review Message", name: "comment", widget: "text" }
+              - { label: "Optional Photo (Saree / Silver)", name: "photo", widget: "image", required: false }
