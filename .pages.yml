@@ -1,0 +1,34 @@
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+content:
+  - name: reviews
+    label: Customer Reviews & Photos
+    type: file
+    path: public/data/reviews.json
+    fields:
+      - name: reviews
+        label: Reviews
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Customer Name
+            type: string
+            required: true
+          - name: city
+            label: City / Area
+            type: string
+            default: Coimbatore
+          - name: rating
+            label: Rating (1 to 5)
+            type: number
+            default: 5
+          - name: comment
+            label: Review Message
+            type: text
+            required: true
+          - name: photo
+            label: Optional Photo (Saree / Silver / Google Review Proof)
+            type: image

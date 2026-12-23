@@ -414,18 +414,6 @@ async function initReviews() {
   }
 }
 
-function initNetlifyIdentity() {
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on('init', (user) => {
-      if (!user) {
-        window.netlifyIdentity.on('login', () => {
-          document.location.href = '/admin/';
-        });
-      }
-    });
-  }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
@@ -440,5 +428,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollEffects();
   initPhotoModal();
   initReviews();
-  initNetlifyIdentity();
 });
